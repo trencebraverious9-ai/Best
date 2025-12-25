@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StreetFlex KE</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#111;
+  color:#fff;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 25px;
+  background:#000;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  margin:0;
+  padding:0;
+}
+nav ul li{margin-left:20px}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* SLIDER */
+.slider{
+  width:100%;
+  height:60vh;
+  overflow:hidden;
+}
+.slider img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* SHOP */
+.shop{
+  padding:30px;
+  text-align:center;
+}
+.products{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.card{
+  background:#222;
+  width:250px;
+  margin:15px;
+  padding:15px;
+  border-radius:10px;
+}
+.card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  border-radius:10px;
+}
+button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  background:#ff4500;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+/* FORM */
+.dashboard{
+  padding:30px;
+  background:#000;
+}
+form{
+  max-width:400px;
+  margin:auto;
+}
+input,select{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border:none;
+  border-radius:5px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#000;
+}
+footer a{color:#ff4500}
+
+/* ADMIN */
+#adminModal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+}
+#adminModal div{
+  background:#222;
+  padding:25px;
+  width:300px;
+  border-radius:10px;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+#adminDashboard{
+  display:none;
+  padding:20px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+th,td{
+  border:1px solid #555;
+  padding:8px;
+}
+th{background:#222}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>StreetFlex KE</h2>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" onclick="openAdmin()">Admin</a></li>
+  </ul>
+</nav>
+
+<!-- SLIDER -->
+<section class="slider" id="home">
+  <img id="slide" src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80">
+</section>
+
+<!-- SHOP -->
+<section class="shop" id="shop">
+<h2>🔥 Street Collection</h2>
+
+<div class="products">
+
+<!-- HOODIE (FIXED + FALLBACK) -->
+<div class="card">
+  <img 
+    src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80"
+    onerror="this.src='https://via.placeholder.com/600x600?text=Hoodie'"
+    alt="Street Hoodie">
+  <h3>mtumba shoes</h3>
+  <p>KSh 450</p>
+  <button onclick="selectItem('Street Hoodie',450)">Order Now</button>
+</div>
+
+<div class="card">
+  <img 
+    src="https://images.unsplash.com/photo-1520975916090-3105956dac38?auto=format&fit=crop&w=600&q=80"
+    alt="Oversize T-Shirt">
+  <h3>mtumba leather jackets</h3>
+  <p>KSh 350</p>
+  <button onclick="selectItem('Oversize T-Shirt',350)">Order Now</button>
+</div>
+
+<div class="card">
+  <img 
+    src="https://images.unsplash.com/photo-1542060748-10c28b62716f?auto=format&fit=crop&w=600&q=80"
+    alt="Street Jeans">
+  <h3>oversized shirts</h3>
+  <p>KSh 200</p>
+  <button onclick="selectItem('Street Jeans',500)">Order Now</button>
+</div>
+
+</div>
+</section>
+
+<!-- ORDER -->
+<section class="dashboard" id="order">
+<h2 align="center">🛒 Place Order</h2>
+
+<form id="orderForm">
+  <input name="name" placeholder="Your Name" required>
+  <input name="phone" placeholder="Phone Number" required>
+  <input id="item" placeholder="Item" readonly required>
+  <input id="price" placeholder="Price" readonly required>
+
+  <select required>
+    <option value="">Select Size</option>
+    <option>S</option><option>M</option><option>L</option><option>XL</option>
+  </select>
+
+  <input placeholder="Delivery Location" required>
+  <button type="submit">Submit Order</button>
+</form>
+</section>
+
+<!-- ADMIN -->
+<section id="adminDashboard">
+<h2>🔐 Admin Dashboard</h2>
+<table>
+<thead>
+<tr><th>Name</th><th>Phone</th><th>Item</th><th>Price</th></tr>
+</thead>
+<tbody id="ordersTable"></tbody>
+</table>
+</section>
+
+<footer id="contact">
+<p>WhatsApp Orders:
+<a href="https://wa.me/2547XXXXXXXX">Chat Now</a></p>
+</footer>
+
+<div id="adminModal">
+  <div>
+    <h3>Admin Login</h3>
+    <input type="password" id="adminPass" placeholder="Password">
+    <button onclick="checkAdmin()">Login</button>
+  </div>
+</div>
+
+<script>
+/* SLIDER */
+const slides=[
+ "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80",
+ "https://images.unsplash.com/photo-1520975916090-3105956dac38?auto=format&fit=crop&w=1200&q=80",
+ "https://images.unsplash.com/photo-1542060748-10c28b62716f?auto=format&fit=crop&w=1200&q=80"
+];
+let s=0;
+setInterval(()=>{
+  document.getElementById("slide").src=slides[++s%slides.length];
+},3000);
+
+/* ORDER */
+function selectItem(n,p){
+  item.value=n;
+  price.value=p;
+  location.href="#order";
+}
+
+/* ADMIN */
+function openAdmin(){adminModal.style.display="block"}
+function checkAdmin(){
+  if(adminPass.value==="StreetFlex123"){
+    adminModal.style.display="none";
+    adminDashboard.style.display="block";
+  }else alert("Wrong password");
+}
+</script>
+
+</body>
+</html>
